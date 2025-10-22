@@ -13,8 +13,6 @@ services:
       - '@entity_display.repository'
       - '@extension.list.module'
       - '@state'
-    tags:
-      - { name: service_collector, tag: component_sync_processor, call: addProcessor }
 
   component_entity.react_renderer:
     class: Drupal\component_entity\ComponentReactRenderer
@@ -38,7 +36,6 @@ services:
 
   plugin.manager.component_renderer:
     class: Drupal\component_entity\Plugin\ComponentRendererManager
-    parent: default_plugin_manager
     arguments:
       - '@container.namespaces'
       - '@cache.discovery'
@@ -64,31 +61,6 @@ services:
       - '@plugin.manager.sdc'
     tags:
       - { name: event_subscriber }
-
-  # Route subscriber for dynamic routes
-  component_entity.route_subscriber:
-    class: Drupal\component_entity\Routing\ComponentRouteSubscriber
-    arguments:
-      - '@entity_type.manager'
-    tags:
-      - { name: event_subscriber }
-
-  # Access check for preview
-  component_entity.preview_access:
-    class: Drupal\component_entity\Access\ComponentPreviewAccessCheck
-    arguments:
-      - '@current_user'
-    tags:
-      - { name: access_check, applies_to: _component_preview_access }
-
-  # Component library discovery
-  component_entity.library_discovery:
-    class: Drupal\component_entity\ComponentLibraryDiscovery
-    arguments:
-      - '@module_handler'
-      - '@theme_handler'
-      - '@file_system'
-      - '@cache.discovery'
 
   # Logger channel
   logger.channel.component_entity:

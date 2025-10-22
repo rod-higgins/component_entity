@@ -347,13 +347,15 @@ class ComponentType extends ConfigEntityBundleBase implements ComponentTypeInter
   /**
    * {@inheritdoc}
    */
-  public function postDelete(EntityStorageInterface $storage) {
-    parent::postDelete($storage);
+  public static function postDelete(EntityStorageInterface $storage, array $entities) {
+    parent::postDelete($storage, $entities);
 
-    // Delete all components of this type.
+    // Delete all components of these types.
     $component_storage = \Drupal::entityTypeManager()->getStorage('component');
-    $components = $component_storage->loadByProperties(['type' => $this->id()]);
-    $component_storage->delete($components);
+    foreach ($entities as $entity) {
+      $components = $component_storage->loadByProperties(['type' => $entity->id()]);
+      $component_storage->delete($components);
+    }
 
     // Clear caches.
     \Drupal::service('component_entity.cache_manager')->clearAllComponentCaches();

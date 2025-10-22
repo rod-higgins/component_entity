@@ -340,7 +340,7 @@ class ComponentTypeDeleteForm extends EntityConfirmFormBase {
 
     foreach ($fields as $field_name => $field_definition) {
       // Only process configurable fields.
-      if ($field_definition->isComputed() || !$field_definition->getFieldStorageDefinition()->isDeleteable()) {
+      if ($field_definition->isComputed() || !$field_definition->getFieldStorageDefinition()->isDeletable()) {
         continue;
       }
 

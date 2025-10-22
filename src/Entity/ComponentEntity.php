@@ -55,6 +55,7 @@ use Drupal\user\EntityOwnerTrait;
  *     "label" = "name",
  *     "uuid" = "uuid",
  *     "uid" = "uid",
+ *     "owner" = "uid",
  *     "langcode" = "langcode",
  *     "published" = "status",
  *   },

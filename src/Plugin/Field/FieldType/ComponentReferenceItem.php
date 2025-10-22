@@ -2,6 +2,7 @@
 
 namespace Drupal\component_entity\Plugin\Field\FieldType;
 
+use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
 use Drupal\Core\Field\Plugin\Field\FieldType\EntityReferenceItem;
 use Drupal\Core\Form\FormStateInterface;
@@ -337,7 +338,7 @@ class ComponentReferenceItem extends EntityReferenceItem {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldStorageDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
     $values = parent::generateSampleValue($field_definition);
 
     // Add sample component-specific data.

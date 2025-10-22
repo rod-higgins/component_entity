@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="component_entity">
+  <description>PHP_CodeSniffer configuration for Component Entity module</description>
+
+  <!-- Set default standard to Drupal -->
+  <rule ref="Drupal"/>
+  <rule ref="DrupalPractice"/>
+
+  <!-- Include all PHP files in the module -->
+  <file>./src</file>
+  <file>./tests</file>
+  <file>./component_entity.module</file>
+  <file>./component_entity.install</file>
+
+  <!-- Exclude third party code and generated files -->
+  <exclude-pattern>*/vendor/*</exclude-pattern>
+  <exclude-pattern>*/node_modules/*</exclude-pattern>
+  <exclude-pattern>*/web/*</exclude-pattern>
+  <exclude-pattern>*/.ddev/*</exclude-pattern>
+
+  <!-- Show progress -->
+  <arg name="colors"/>
+  <arg value="p"/>
+
+  <!-- Use PSR-12 as base, then override with Drupal -->
+  <arg name="extensions" value="php,module,inc,install,test,profile,theme"/>
+
+  <!-- Show sniff codes in all reports -->
+  <arg value="ns"/>
+
+  <!-- Set memory limit -->
+  <ini name="memory_limit" value="256M"/>
+
+  <!-- Drupal 11 compatibility: Allow newer PHP syntax -->
+  <config name="testVersion" value="8.3-"/>
+</ruleset>

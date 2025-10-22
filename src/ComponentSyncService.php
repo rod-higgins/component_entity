@@ -8,7 +8,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Extension\ModuleExtensionList;
 use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\Core\Messenger\MessengerInterface;
-use Drupal\Core\Plugin\Component\ComponentPluginManager;
+use Drupal\Core\Theme\ComponentPluginManager;
 use Drupal\Core\State\StateInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\component_entity\Event\ComponentSyncEvent;
@@ -33,7 +33,7 @@ class ComponentSyncService {
   /**
    * The SDC plugin manager.
    *
-   * @var \Drupal\Core\Plugin\Component\ComponentPluginManager
+   * @var \Drupal\Core\Theme\ComponentPluginManager
    */
   protected $componentManager;
 
@@ -87,11 +87,18 @@ class ComponentSyncService {
   protected $state;
 
   /**
+   * Array of sync processors.
+   *
+   * @var array
+   */
+  protected $processors = [];
+
+  /**
    * Constructs a ComponentSyncService object.
    *
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager
    *   The entity type manager.
-   * @param \Drupal\Core\Plugin\Component\ComponentPluginManager $component_manager
+   * @param \Drupal\Core\Theme\ComponentPluginManager $component_manager
    *   The SDC plugin manager.
    * @param \Drupal\Core\Logger\LoggerChannelFactoryInterface $logger_factory
    *   The logger factory.
@@ -128,6 +135,16 @@ class ComponentSyncService {
     $this->entityDisplayRepository = $entity_display_repository;
     $this->moduleExtensionList = $module_extension_list;
     $this->state = $state;
+  }
+
+  /**
+   * Adds a sync processor.
+   *
+   * @param mixed $processor
+   *   The processor service to add.
+   */
+  public function addProcessor($processor) {
+    $this->processors[] = $processor;
   }
 
   /**

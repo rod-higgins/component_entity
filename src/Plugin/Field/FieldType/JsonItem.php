@@ -2,6 +2,7 @@
 
 namespace Drupal\component_entity\Plugin\Field\FieldType;
 
+use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemBase;
 use Drupal\Core\Field\FieldStorageDefinitionInterface;
 use Drupal\Core\Form\FormStateInterface;
@@ -317,7 +318,7 @@ class JsonItem extends FieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldStorageDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
     $sample_data = [
       'id' => rand(1, 1000),
       'name' => 'Sample ' . rand(1, 100),

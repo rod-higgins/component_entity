@@ -1,0 +1,44 @@
+includes:
+  - phpstan-baseline.neon
+
+parameters:
+  # Set to Drupal webroot
+  scanDirectories:
+    - web/core
+    - web/modules/contrib
+
+  # Analyze the module source code
+  paths:
+    - src
+    - tests
+
+  # Set level to 6 (good balance between strictness and practicality for Drupal)
+  level: 6
+
+  # Bootstrap file for Drupal
+  bootstrapFiles:
+    - web/core/tests/bootstrap.php
+
+  # Exclude patterns
+  excludePaths:
+    - */vendor/*
+    - */node_modules/*
+    - */web/modules/custom/component_entity/*
+
+  # Drupal-specific configuration
+  drupal:
+    drupal_root: web
+
+  # Ignore errors in generated/third-party code
+  ignoreErrors:
+    # Allow dynamic properties (common in Drupal)
+    - '#Access to an undefined property#'
+    # Allow deprecated code temporarily
+    - '#Call to deprecated#'
+
+  # Report undefined methods
+  checkMissingIterableValueType: false
+  checkGenericClassInNonGenericObjectType: false
+
+  # Enable bleeding edge features
+  reportUnmatchedIgnoredErrors: false
